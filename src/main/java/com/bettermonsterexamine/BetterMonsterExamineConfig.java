@@ -1,5 +1,6 @@
 package com.bettermonsterexamine;
 
+import java.awt.Color;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
@@ -46,6 +47,13 @@ public interface BetterMonsterExamineConfig extends Config
 		position = 6
 	)
 	String integrationSection = "integrationSection";
+
+	@ConfigSection(
+		name = "Drops",
+		description = "",
+		position = 7
+	)
+	String dropSection = "dropSection";
 
 	// Sectionless on purpose: the right-click Stats entry and Examine both render through this, so
 	// filing it under either section would misdescribe it.
@@ -213,5 +221,42 @@ public interface BetterMonsterExamineConfig extends Config
 	default boolean notEnoughRunesLink()
 	{
 		return false;
+	}
+
+	// Rarity palette — common stays grey; rarer tiers warm up.
+	@ConfigItem(
+		keyName = "stdUncommonColour",
+		name = "Uncommon colour",
+		description = "Colour for drops with a rarity of 1/50 or less.",
+		section = dropSection,
+		position = 0
+	)
+	default Color stdUncommonColour()
+	{
+		return new Color(0x5f, 0xc9, 0x6b);
+	}
+
+	@ConfigItem(
+		keyName = "stdRareColour",
+		name = "Rare colour",
+		description = "Colour for drops with a rarity of 1/500 or less.",
+		section = dropSection,
+		position = 1
+	)
+	default Color stdRareColour()
+	{
+		return new Color(0x5a, 0xa9, 0xe6);
+	}
+
+	@ConfigItem(
+		keyName = "stdUltraRareColour",
+		name = "Ultra rare colour",
+		description = "Colour for drops with a rarity of 1/5000 or less.",
+		section = dropSection,
+		position = 2
+	)
+	default Color stdUltraRareColour()
+	{
+		return new Color(0xbb, 0x7f, 0xe0);
 	}
 }

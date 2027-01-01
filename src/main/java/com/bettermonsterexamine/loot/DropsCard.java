@@ -85,11 +85,7 @@ public class DropsCard extends JPanel
 	private static final int FIRE_RUNE_ID = 554;
 	private static final int FIRE_RUNES_PER_ALCH = 5;
 
-	// Rarity palette — common stays grey; rarer tiers warm up. The colour-blind set is Okabe-Ito, so
-	// the four tiers stay distinguishable under red-green colour blindness.
-	private static final Color STD_UNCOMMON = new Color(0x5f, 0xc9, 0x6b);   // green
-	private static final Color STD_RARE = new Color(0x5a, 0xa9, 0xe6);       // blue
-	private static final Color STD_ULTRA = new Color(0xbb, 0x7f, 0xe0);      // purple
+	// The colour-blind set is Okabe-Ito, so the four tiers stay distinguishable under red-green colour blindness.
 	private static final Color CB_UNCOMMON = new Color(0x56, 0xb4, 0xe9);    // sky blue
 	private static final Color CB_RARE = new Color(0xe6, 0x9f, 0x00);        // orange
 	private static final Color CB_ULTRA = new Color(0xcc, 0x79, 0xa7);       // reddish purple
@@ -555,11 +551,11 @@ public class DropsCard extends JPanel
 		switch (DropFormat.tierOf(rarity))
 		{
 			case UNCOMMON:
-				return cb ? CB_UNCOMMON : STD_UNCOMMON;
+				return cb ? CB_UNCOMMON : config.stdUncommonColour();
 			case RARE:
-				return cb ? CB_RARE : STD_RARE;
+				return cb ? CB_RARE : config.stdRareColour();
 			case ULTRA_RARE:
-				return cb ? CB_ULTRA : STD_ULTRA;
+				return cb ? CB_ULTRA : config.stdUltraRareColour();
 			default:
 				return ColorScheme.LIGHT_GRAY_COLOR;
 		}
